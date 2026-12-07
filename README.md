@@ -1,5 +1,9 @@
 # Calculadora da Reforma Tributária (CBS / IBS / IS)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/UiWill/calculadora-reforma-tributaria/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 Servidor e tela de consulta simples sobre a calculadora oficial da Reforma
 Tributária (Lei Complementar 214/2025), publicada pela própria Receita
 Federal em código aberto.
@@ -72,6 +76,11 @@ A tela fica disponível em `http://localhost:5003`.
   tela de "Cálculo de tributos" estão fixos (não editáveis na UI) só para
   simplificar a consulta de classificação fiscal por NCM — ajuste
   `public/app.js` se precisar de um fluxo diferente.
+
+## Contribuindo
+
+PRs e issues são bem-vindos — veja [CONTRIBUTING.md](CONTRIBUTING.md) para
+ideias de onde ajudar primeiro.
 
 ## Licença
 
