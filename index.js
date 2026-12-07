@@ -4,10 +4,19 @@ const path = require('path');
 const axios = require('axios');
 const config = require('./config/config');
 const receitaRoutes = require('./routes/receitaRoutes');
+const requireApiKey = require('./middleware/requireApiKey');
 const { iniciarAgendamento } = require('./update-checker/checkUpdates');
 
 const app = express();
 const PORT = process.env.PORT || 5003;
+
+if (!config.internalApiKey) {
+  console.warn(
+    '[aviso] internalApiKey não configurada - as rotas /api/receita/* e ' +
+    '/api/receita-status estão SEM autenticação. Defina internalApiKey em ' +
+    'config/config.js para exigir o header x-api-key (ver README).'
+  );
+}
 
 app.use(cors());
 // Nenhum body-parser global aqui de propósito: as rotas /api/receita/* são
@@ -22,10 +31,10 @@ app.use((req, res, next) => {
 
 app.use('/', express.static(path.join(__dirname, 'public')));
 
-app.use('/api/receita', receitaRoutes);
+app.use('/api/receita', requireApiKey, receitaRoutes);
 
 // Status consolidado dos serviços upstream (útil para a tela e para monitoramento).
-app.get('/api/receita-status', async (req, res) => {
+app.get('/api/receita-status', requireApiKey, async (req, res) => {
   const checar = async (nome, baseUrl, healthPath) => {
     const inicio = Date.now();
     try {

@@ -56,12 +56,18 @@ A tela fica disponível em `http://localhost:5003`.
 
 ## Avisos importantes
 
-- **Sem autenticação por padrão.** As rotas `/api/receita/*` são um proxy
-  transparente para os serviços upstream, sem checagem de chave/usuário, e o
-  CORS vem aberto (`cors()` sem restrição) — pensado para rodar numa rede
-  confiável/interna. Se for expor publicamente, adicione seu próprio
-  middleware de autenticação em `index.js` antes de `receitaRoutes` e
-  restrinja as origens aceitas pelo CORS.
+- **Sem autenticação por padrão.** As rotas `/api/receita/*` e
+  `/api/receita-status` ficam abertas enquanto `internalApiKey` não for
+  definida em `config/config.js` (ver `config/config.example.js`). Definindo
+  essa chave, toda chamada a essas rotas passa a exigir o header
+  `x-api-key` (checagem em `middleware/requireApiKey.js`). Isso protege
+  consumo via API/servidor-a-servidor — **a tela web embutida não envia essa
+  chave** (expor uma chave fixa no JavaScript do navegador não protege nada).
+  Se quiser proteger também a tela, coloque-a atrás do seu próprio login ou
+  autenticação básica no proxy reverso (nginx/Caddy) em vez de embutir a
+  chave no front-end.
+- O CORS vem aberto (`cors()` sem restrição) — restrinja às origens que você
+  controla se for expor isto fora de uma rede confiável/interna.
 - Os valores de operação, estado, município e data usados nos exemplos da
   tela de "Cálculo de tributos" estão fixos (não editáveis na UI) só para
   simplificar a consulta de classificação fiscal por NCM — ajuste

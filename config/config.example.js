@@ -3,14 +3,20 @@
  *
  * INSTRUÇÕES:
  * 1. Copie este arquivo para config.js (já está no .gitignore).
+ * 2. (Recomendado fora de localhost) Gere uma internalApiKey com:
+ *    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
  *
- * ATENÇÃO: este servidor, como está, não tem autenticação nas rotas
- * /api/receita/* nem restrição de CORS (ver index.js). Ele foi pensado para
- * rodar atrás de uma rede confiável/interna. Se for expor publicamente,
- * adicione seu próprio middleware de autenticação antes de `receitaRoutes`
- * em index.js e restrinja `cors()` às origens que você controla.
+ * ATENÇÃO: se internalApiKey ficar vazia, as rotas /api/receita/* e
+ * /api/receita-status ficam SEM autenticação (modo aberto, só recomendado
+ * para avaliação local) - ver middleware/requireApiKey.js e o aviso no
+ * README sobre a tela web não enviar essa chave.
  */
 module.exports = {
+  // Exigida no header x-api-key em toda chamada a /api/receita/* quando
+  // definida (ver middleware/requireApiKey.js). Deixe '' para rodar sem
+  // autenticação (ex.: avaliação local).
+  internalApiKey: '',
+
   // URLs dos serviços da Receita Federal rodando via Docker (ver docker/docker-compose.yml).
   upstream: {
     regimeRegular: {
