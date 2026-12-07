@@ -1,0 +1,28 @@
+# Build e execução do calculadora-rtc-simples-nacional (Receita Federal) em container.
+# Contexto de build precisa ser a pasta upstream-simples-nacional/ (ver docker-compose.yml).
+#
+# Este repositório, como publicado pela Receita, não vem com os scripts para gerar seu
+# próprio banco de dados (o README referencia uma pasta flyway/ que não existe). Os ADRs
+# ADR001/ADR009 do próprio repositório confirmam que o banco é o mesmo gerado pelo
+# calculadora-rtc-regime-regular (um banco "centralizado" - ver ROADMAP, Release 15) -
+# confirmado na prática: o banco do regime-regular já contém as tabelas
+# ATIVIDADE_SIMPLES_NACIONAL, REGIME_APURACAO_SIMPLES_NACIONAL etc. com dados reais.
+# Por isso reaproveitamos aqui o banco já gerado pela imagem do regime-regular, em vez
+# de tentar baixar de um DB_DOWNLOAD_URL que a Receita nunca publicou.
+
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY . .
+RUN mvn -B clean package -DskipTests
+
+FROM docker-receita-regime-regular:latest AS dbsource
+
+FROM eclipse-temurin:21-jre-jammy
+WORKDIR /app
+COPY --from=build /app/target/api-simples-nacional.jar app.jar
+COPY --from=dbsource /app/calculadora ./calculadora
+
+EXPOSE 8082 9103
+ENV SPRING_PROFILES_ACTIVE=offline
+
+ENTRYPOINT ["java", "-Dspring.profiles.active=offline", "-jar", "app.jar"]

@@ -1,0 +1,22 @@
+# Build e execução do calculadora-rtc-regime-regular (Receita Federal) em container.
+# Contexto de build precisa ser a pasta upstream-regime-regular/ (ver docker-compose.yml).
+
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY . .
+
+# Gera o banco SQLite somente-leitura exigido pelo perfil "offline" (passo documentado
+# no README do próprio repositório da Receita) e depois empacota o jar.
+RUN mkdir -p ./calculadora/db \
+    && mvn -B flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf --batch-mode --errors \
+    && mvn -B clean package -DskipTests
+
+FROM eclipse-temurin:21-jre-jammy
+WORKDIR /app
+COPY --from=build /app/target/api-regime-geral.jar app.jar
+COPY --from=build /app/calculadora ./calculadora
+
+EXPOSE 8080 9101
+ENV SPRING_PROFILES_ACTIVE=offline
+
+ENTRYPOINT ["java", "-Dspring.profiles.active=offline", "-jar", "app.jar"]

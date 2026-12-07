@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reforma Tributária — Calculadora CBS/IBS/IS</title>
+<meta name="description" content="Tela de consulta sobre a calculadora oficial de CBS/IBS/IS e geração de DANFSe da Receita Federal." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-id">
+    <svg class="seal" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <circle class="seal-ring" cx="15" cy="15" r="12.5" stroke="currentColor" stroke-width="1.4"/>
+      <path class="seal-check" d="M9.5 15.2L13 18.8L20.5 10.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="wordmark">Calculadora RT</span>
+    <span class="masthead-sep" aria-hidden="true"></span>
+    <span class="masthead-title">Reforma Tributária — CBS / IBS / IS</span>
+  </div>
+
+  <div class="masthead-controls">
+    <div class="status-group" id="status-group" aria-live="polite"></div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <nav class="rail" aria-label="Seções">
+    <button class="rail-item is-active" data-section="calculo" type="button">
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8.3" cy="12" r="0.9" fill="currentColor"/><circle cx="12" cy="12" r="0.9" fill="currentColor"/><circle cx="15.7" cy="12" r="0.9" fill="currentColor"/><circle cx="8.3" cy="15.6" r="0.9" fill="currentColor"/><circle cx="12" cy="15.6" r="0.9" fill="currentColor"/><circle cx="15.7" cy="15.6" r="0.9" fill="currentColor"/></svg>
+      <span>Cálculo de tributos</span>
+    </button>
+    <button class="rail-item" data-section="classificacao" type="button">
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11.5 3.5H19.5C20.05 3.5 20.5 3.95 20.5 4.5V12.5C20.5 12.77 20.39 13.03 20.2 13.21L12.71 20.7C12.32 21.09 11.68 21.09 11.29 20.7L3.8 13.21C3.41 12.82 3.41 12.18 3.8 11.79L11.29 4.3C11.48 4.11 11.73 4 12 4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15.8" cy="8.2" r="1.3" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span>Classificação fiscal</span>
+    </button>
+    <button class="rail-item" data-section="validar" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5L19 6V11.3C19 15.6 16.2 19.4 12 20.5C7.8 19.4 5 15.6 5 11.3V6L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 11.6L11.2 13.8L15.3 9.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Validar XML</span>
+    </button>
+    <button class="rail-item" data-section="danfse" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5H14L18 7.5V20C18 20.28 17.78 20.5 17.5 20.5H7C6.72 20.5 6.5 20.28 6.5 20V4C6.5 3.72 6.72 3.5 7 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5V7.5H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="9" y1="15" x2="15" y2="15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="9" y1="18" x2="12.5" y2="18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>DANFSe</span>
+    </button>
+    <button class="rail-item" data-section="simples" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 9.5L10 11.5L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="14.5" x2="16" y2="14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>Simples Nacional</span>
+    </button>
+    <button class="rail-item" data-section="pedagio" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17C5 13 8 17 10 13C12 9 15 13 17 9C18 7 20 7 21 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="17" r="1.3" fill="currentColor"/><circle cx="18" cy="9" r="1.3" fill="currentColor"/></svg>
+      <span>Pedágio</span>
+    </button>
+    <button class="rail-item" data-section="gerarxml" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5H14L18 7.5V20C18 20.28 17.78 20.5 17.5 20.5H7C6.72 20.5 6.5 20.28 6.5 20V4C6.5 3.72 6.72 3.5 7 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5V7.5H18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 13.5L7 15.5L9 17.5M15 13.5L17 15.5L15 17.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Gerar XML</span>
+    </button>
+    <button class="rail-item" data-section="basecalculo" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5" stroke="currentColor" stroke-width="1.5"/><line x1="4.5" y1="9.5" x2="19.5" y2="9.5" stroke="currentColor" stroke-width="1.3"/><line x1="9.3" y1="9.5" x2="9.3" y2="19.5" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span>Base de Cálculo</span>
+    </button>
+    <button class="rail-item" data-section="catalogo" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Catálogo NCM/NBS</span>
+    </button>
+    <button class="rail-item" data-section="seletivo" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5H20M7.5 6.5V18.5C7.5 19.33 8.17 20 9 20H15C15.83 20 16.5 19.33 16.5 18.5V6.5M9.5 6.5V4.5C9.5 3.95 9.95 3.5 10.5 3.5H13.5C14.05 3.5 14.5 3.95 14.5 4.5V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Imposto Seletivo</span>
+    </button>
+    <button class="rail-item" data-section="versao" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Versão</span>
+    </button>
+    <button class="rail-item" data-section="documentacao" type="button" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5C5 3.67 5.67 3 6.5 3H18C18.55 3 19 3.45 19 4V19C19 19.55 18.55 20 18 20H6.5C5.67 20 5 20.67 5 21.5V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 17.5C5 16.67 5.67 16 6.5 16H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="8.5" y1="10.3" x2="15.5" y2="10.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>Documentação</span>
+    </button>
+    <a class="rail-item rail-item-link" href="/api/receita/regime-geral/api/swagger-ui.html" target="_blank" rel="noopener" hidden>
+      <svg class="rail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 6H5.5C4.67 6 4 6.67 4 7.5V18.5C4 19.33 4.67 20 5.5 20H16.5C17.33 20 18 19.33 18 18.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 4H20V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="4" x2="11" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Referência completa (Swagger)</span>
+    </a>
+  </nav>
+
+  <main class="content">
+
+    <section class="pane is-active" id="pane-calculo" aria-labelledby="h-calculo">
+      <div class="pane-head">
+        <h1 id="h-calculo">Cálculo de tributos — regime geral</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Calcula quanto de CBS, IBS e Imposto Seletivo incide numa venda ou serviço, usando as mesmas regras e tabelas oficiais da Receita Federal.</p>
+            <p>Preencha os dados do produto/serviço e o valor da operação no <strong>modo simples</strong>; o resultado mostra o valor de cada tributo. Quem já conhece o formato técnico da operação pode usar o <strong>modo avançado</strong>.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Erros aparecem item a item, sem interromper os demais.</p>
+
+      <div class="mode-toggle" role="tablist" aria-label="Modo de preenchimento">
+        <button type="button" class="mode-btn is-active" data-mode="simples">Modo simples</button>
+        <button type="button" class="mode-btn" data-mode="avancado">Modo avançado (JSON)</button>
+      </div>
+
+      <form id="form-calculo-simples" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="scTipo">O que você está vendendo?</label>
+            <select id="scTipo">
+              <option value="ncm">Um produto (código NCM)</option>
+              <option value="nbs">Um serviço (código NBS)</option>
+            </select>
+          </div>
+          <div class="field field-codigo">
+            <label for="scCodigo" id="scCodigoLabel">Código(s) NCM</label>
+            <textarea id="scCodigo" class="code-input" rows="2" placeholder="ex: 10063021 — ou vários, um por linha ou separados por vírgula"></textarea>
+            <p class="field-hint" id="scCodigoPreview"></p>
+            <div class="field-codigo-import">
+              <input type="file" id="scCodigoArquivo" accept=".csv,.txt,.xlsx,.xls" hidden />
+              <button type="button" class="btn-ghost" id="btnImportarCodigos">Importar planilha (CSV/Excel)</button>
+              <span class="field-hint field-hint-inline">Cole vários códigos separados por vírgula ou quebra de linha — ao digitar 8 dígitos seguidos, a próxima linha começa sozinha.</span>
+            </div>
+          </div>
+          <div class="field" hidden>
+            <label for="scValor">Valor da operação (R$)</label>
+            <input type="text" id="scValor" class="code-input" value="100,00" />
+          </div>
+        </div>
+
+        <div class="field-row" hidden>
+          <div class="field">
+            <label for="scQuantidade">Quantidade <span class="field-optional">(opcional)</span></label>
+            <input type="text" id="scQuantidade" class="code-input" placeholder="ex: 20" />
+          </div>
+          <div class="field">
+            <label for="scUnidade">Unidade <span class="field-optional">(opcional)</span></label>
+            <input type="text" id="scUnidade" class="code-input" placeholder="ex: KG, UN, CX" />
+          </div>
+          <div class="field">
+            <label for="scData">Data da operação</label>
+            <input type="date" id="scData" />
+          </div>
+        </div>
+        <p class="field-hint" id="scDataHint" hidden></p>
+
+        <div class="field-row" hidden>
+          <div class="field">
+            <label for="scUf">Estado (UF)</label>
+            <select id="scUf"></select>
+          </div>
+          <div class="field">
+            <label for="scMunicipio">Município</label>
+            <select id="scMunicipio"><option value="">escolha o estado primeiro</option></select>
+          </div>
+        </div>
+
+        <p class="field-hint field-hint-sugestao" id="scClassTribSugestao" hidden>
+          <span id="scClassTribSugestaoTexto"></span>
+          <button type="button" class="btn-sugestao" id="btnUsarSugestaoClassTrib">Usar esta classificação</button>
+        </p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="scCst">Situação tributária</label>
+            <select id="scCst"><option value="">carregando tabela oficial...</option></select>
+          </div>
+          <div class="field">
+            <label for="scClassTrib">Classificação tributária</label>
+            <select id="scClassTrib"><option value="">escolha a situação tributária primeiro</option></select>
+          </div>
+        </div>
+
+        <details class="aliquotas-avancadas" id="aliquotasAvancadas">
+          <summary>Alíquotas (valores de referência dos exemplos oficiais — confirme com seu contador)</summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="scCbs">CBS (%)</label>
+              <input type="text" id="scCbs" class="code-input" value="8,80" />
+            </div>
+            <div class="field">
+              <label for="scIbsUf">IBS estadual (%)</label>
+              <input type="text" id="scIbsUf" class="code-input" value="0,05" />
+            </div>
+            <div class="field">
+              <label for="scIbsMun">IBS municipal (%)</label>
+              <input type="text" id="scIbsMun" class="code-input" value="0,05" />
+            </div>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular</button>
+          <span class="form-status" id="calculoSimplesStatus" role="status"></span>
+        </div>
+      </form>
+
+      <form id="form-calculo" class="form" hidden>
+        <label for="calculoInput">Operação (JSON)</label>
+        <textarea id="calculoInput" class="code-input" spellcheck="false" rows="12"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular</button>
+          <button type="button" class="btn-ghost" id="btnExemploCalculo">Preencher exemplo</button>
+          <button type="button" class="btn-ghost" id="btnExemploCalculoLote">Preencher exemplo em lote</button>
+          <span class="form-status" id="calculoStatus" role="status"></span>
+        </div>
+        <p class="pane-desc">Este modo aceita vários produtos de uma vez em "itens" — cole a lista inteira e a ficha técnica de todos sai em uma tabela só, pronta pra exportar.</p>
+      </form>
+
+      <div class="result" id="calculoResult" hidden>
+        <div class="result-summary" id="calculoSummary"></div>
+
+        <div class="ficha-tecnica" id="fichaTecnica" hidden>
+          <div class="result-head">
+            <span>Ficha técnica (campos da reforma pra cadastro)</span>
+            <div class="result-head-actions">
+              <button type="button" class="btn-print" id="btnCopiarFicha">Copiar linha</button>
+              <button type="button" class="btn-print" id="btnBaixarFichaCsv" hidden>Baixar CSV (todos os itens)</button>
+            </div>
+          </div>
+          <div class="ficha-tecnica-grid" id="fichaTecnicaGrid"></div>
+          <div class="ficha-tecnica-tabela-wrap" id="fichaTecnicaTabelaWrap" hidden>
+            <table class="ficha-tecnica-tabela" id="fichaTecnicaTabela"></table>
+          </div>
+          <p class="ficha-tecnica-nota">CSOSN não aparece aqui — é a classificação do Simples Nacional de hoje, não muda com a reforma e continua sendo preenchida à parte, pela própria análise de vocês (Anexo/Fator R).</p>
+        </div>
+
+        <div class="result-head">
+          <span>Resposta completa</span>
+          <button type="button" class="btn-print" data-print-target="calculoResult">Imprimir / salvar PDF</button>
+        </div>
+        <pre class="result-body" id="calculoBody"></pre>
+      </div>
+
+      <details class="historico">
+        <summary>Histórico desta sessão <span id="historicoContagem"></span></summary>
+        <div class="historico-list" id="historicoLista"></div>
+        <button type="button" class="btn-ghost" id="btnLimparHistorico">Limpar histórico</button>
+      </details>
+    </section>
+
+    <section class="pane" id="pane-classificacao" aria-labelledby="h-classificacao">
+      <div class="pane-head">
+        <h1 id="h-classificacao">Classificação fiscal</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Consulta as tabelas oficiais da Receita: o que significa um código NCM ou NBS, se o item tem Imposto Seletivo, e qual a alíquota de referência numa data.</p>
+            <p>Use para conferir se um código está certo antes de usá-lo no cálculo.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Tabelas oficiais usadas no cálculo: NCM, NBS, situações tributárias e alíquotas de referência.</p>
+
+      <form id="form-classificacao" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="classifTipo">Consulta</label>
+            <select id="classifTipo">
+              <option value="ncm">NCM</option>
+              <option value="nbs">NBS</option>
+              <option value="situacoes-tributarias/cbs-ibs">Situação tributária (CST CBS/IBS)</option>
+              <option value="aliquota-uniao">Alíquota de referência — União</option>
+              <option value="aliquota-uf">Alíquota de referência — UF</option>
+              <option value="aliquota-municipio">Alíquota de referência — Município</option>
+              <option value="fundamentacoes-legais">Fundamentações legais</option>
+            </select>
+          </div>
+          <div class="field" id="classifCodigoField">
+            <label for="classifCodigo">Código</label>
+            <input type="text" id="classifCodigo" class="code-input" placeholder="ex: 01012100" />
+          </div>
+          <div class="field">
+            <label for="classifData">Data de referência</label>
+            <input type="date" id="classifData" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Consultar</button>
+          <span class="form-status" id="classifStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="result" id="classifResult" hidden>
+        <div class="result-head"><span>Resposta</span><button type="button" class="btn-print" data-print-target="classifResult">Imprimir / salvar PDF</button></div>
+        <div class="humano-respostas" id="classifHumano"></div>
+        <details class="historico">
+          <summary>Ver resposta técnica (JSON)</summary>
+          <pre class="result-body" id="classifBody"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-validar" aria-labelledby="h-validar" hidden>
+      <div class="pane-head">
+        <h1 id="h-validar">Validar XML de uma nota</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Confere se o XML de uma nota já emitida (NF-e, NFC-e ou NFS-e) segue exatamente o formato que a Receita exige.</p>
+            <p>Se houver erro, a resposta aponta onde está o problema — é o primeiro teste para saber se uma nota está certa ou errada.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Confere a estrutura de um XML já emitido contra o XSD oficial.</p>
+
+      <form id="form-validar" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="validarTipo">Tipo de documento</label>
+            <select id="validarTipo">
+              <option value="nfe">NF-e</option>
+              <option value="nfce">NFC-e</option>
+              <option value="nfse">NFS-e</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="validarSubtipo">Escopo</label>
+            <select id="validarSubtipo">
+              <option value="nota">Nota completa</option>
+              <option value="grupo">Apenas o grupo de tributação</option>
+            </select>
+          </div>
+          <div class="field field-file">
+            <label for="validarFile">Arquivo XML</label>
+            <input type="file" id="validarFile" accept=".xml" />
+          </div>
+        </div>
+        <label for="validarXml">...ou cole o XML aqui</label>
+        <textarea id="validarXml" class="code-input" spellcheck="false" rows="10"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Validar</button>
+          <span class="form-status" id="validarStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="result" id="validarResult" hidden>
+        <div class="result-head"><span>Resultado</span><button type="button" class="btn-print" data-print-target="validarResult">Imprimir / salvar PDF</button></div>
+        <pre class="result-body" id="validarBody"></pre>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-danfse" aria-labelledby="h-danfse" hidden>
+      <div class="pane-head">
+        <h1 id="h-danfse">DANFSe</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Gera o PDF do comprovante (DANFSe) a partir do XML de uma nota de serviço (NFS-e) já emitida.</p>
+            <p>Use para conferir visualmente ou imprimir uma nota que já existe em XML.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Gera o PDF do DANFSe a partir do XML de uma NFS-e.</p>
+
+      <form id="form-danfse" class="form">
+        <div class="field-row">
+          <div class="field field-file">
+            <label for="danfseFile">Arquivo XML</label>
+            <input type="file" id="danfseFile" accept=".xml" />
+          </div>
+        </div>
+        <label for="danfseXml">...ou cole o XML aqui</label>
+        <textarea id="danfseXml" class="code-input" spellcheck="false" rows="10"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Gerar PDF</button>
+          <span class="form-status" id="danfseStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="pane" id="pane-simples" aria-labelledby="h-simples" hidden>
+      <div class="pane-head">
+        <h1 id="h-simples">Simples Nacional</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Calcula CBS e IBS para empresas do Simples Nacional, usando o motor oficial da Receita. Vale a partir de 01/01/2027.</p>
+            <p>A alíquota (pCBSSN/pIBSSN) é a sua, calculada fora daqui pela sua folha do Simples (Anexo/Fator R) — a Receita não resolve isso sozinha.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Cobre o cálculo do Simples Nacional sob a Reforma Tributária (CBS/IBS).</p>
+
+      <form id="form-simples" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="snData">Data da operação</label>
+            <input type="date" id="snData" />
+          </div>
+          <div class="field">
+            <label for="snTpDoc">Documento</label>
+            <select id="snTpDoc">
+              <option value="55">NF-e (55)</option>
+              <option value="65">NFC-e (65)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="snCrt">Regime (CRT)</label>
+            <select id="snCrt">
+              <option value="1">1 — Simples Nacional</option>
+              <option value="2">2 — Simples Nacional (excesso de sublimite)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="snAtividade">Atividade do Simples Nacional</label>
+            <select id="snAtividade"><option value="">carregando tabela oficial...</option></select>
+          </div>
+          <div class="field">
+            <label for="snCClassTrib">Classificação tributária (cClassTrib)</label>
+            <input type="text" id="snCClassTrib" class="code-input" placeholder="ex: 000001" />
+            <p class="field-hint">Não sabe o código? Consulte na aba Classificação fiscal.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="snBaseCalculo">Base de cálculo (R$)</label>
+            <input type="text" id="snBaseCalculo" class="code-input" placeholder="ex: 950,00" />
+          </div>
+          <div class="field">
+            <label for="snValorIS">Imposto Seletivo já calculado (R$) <span class="field-optional">(0 se não houver)</span></label>
+            <input type="text" id="snValorIS" class="code-input" value="0,00" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="snPCbs">Alíquota CBS do Simples (%)</label>
+            <input type="text" id="snPCbs" class="code-input" placeholder="ex: 1,50" />
+          </div>
+          <div class="field">
+            <label for="snPIbs">Alíquota IBS do Simples (%)</label>
+            <input type="text" id="snPIbs" class="code-input" placeholder="ex: 1,50" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular</button>
+          <span class="form-status" id="simplesStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="result" id="simplesResult" hidden>
+        <div class="result-summary" id="simplesSummary"></div>
+        <div class="result-head"><span>Resposta completa</span><button type="button" class="btn-print" data-print-target="simplesResult">Imprimir / salvar PDF</button></div>
+        <pre class="result-body" id="simplesBody"></pre>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-pedagio" aria-labelledby="h-pedagio" hidden>
+      <div class="pane-head">
+        <h1 id="h-pedagio">Pedágio</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Calcula CBS/IBS de uma operação de pedágio rodoviário, considerando o município de origem e os trechos percorridos.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Modo avançado — cole o JSON da operação (ver exemplo pré-preenchido).</p>
+
+      <form id="form-pedagio" class="form">
+        <label for="pedagioInput">Operação (JSON)</label>
+        <textarea id="pedagioInput" class="code-input" spellcheck="false" rows="12"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular</button>
+          <button type="button" class="btn-ghost" id="btnExemploPedagio">Preencher exemplo</button>
+          <span class="form-status" id="pedagioStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="result" id="pedagioResult" hidden>
+        <div class="result-head"><span>Resposta</span><button type="button" class="btn-print" data-print-target="pedagioResult">Imprimir / salvar PDF</button></div>
+        <pre class="result-body" id="pedagioBody"></pre>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-gerarxml" aria-labelledby="h-gerarxml" hidden>
+      <div class="pane-head">
+        <h1 id="h-gerarxml">Gerar XML</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Gera o XML do grupo de tributação pronto para colar na nota, a partir do resultado de um cálculo feito com <code>POST /regime-geral</code> (não o de observabilidade).</p>
+            <p>Cole o JSON desse resultado abaixo.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Transforma o resultado de um cálculo no XML do grupo de tributação.</p>
+
+      <form id="form-gerarxml" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="xmlTipo">Tipo de documento</label>
+            <select id="xmlTipo">
+              <option value="nfe">NF-e</option>
+              <option value="nfce">NFC-e</option>
+              <option value="nfse">NFS-e</option>
+              <option value="cte">CT-e</option>
+            </select>
+          </div>
+        </div>
+        <label for="gerarXmlInput">Resultado do cálculo (JSON)</label>
+        <textarea id="gerarXmlInput" class="code-input" spellcheck="false" rows="10"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Gerar XML</button>
+          <span class="form-status" id="gerarXmlStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="result" id="gerarXmlResult" hidden>
+        <div class="result-head"><span>XML gerado</span><button type="button" class="btn-print" data-print-target="gerarXmlResult">Imprimir / salvar PDF</button></div>
+        <pre class="result-body" id="gerarXmlBody"></pre>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-basecalculo" aria-labelledby="h-basecalculo" hidden>
+      <div class="pane-head">
+        <h1 id="h-basecalculo">Base de Cálculo</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>A partir dos totais de uma NF-e/NFC-e já emitida, calcula as três bases de cálculo: regime geral (IBS/CBS), Imposto Seletivo e Simples Nacional.</p>
+            <p>Útil para conferir se a base usada numa nota está certa.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Calcula a base de cálculo a partir dos totais de um documento fiscal.</p>
+
+      <form id="form-basecalculo" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="bcAno">Ano do fato gerador</label>
+            <input type="text" id="bcAno" class="code-input" placeholder="ex: 2027" />
+          </div>
+          <div class="field">
+            <label for="bcTipoDoc">Tipo de documento</label>
+            <select id="bcTipoDoc">
+              <option value="55">NF-e (55)</option>
+              <option value="65">NFC-e (65)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bcNatureza">Natureza</label>
+            <select id="bcNatureza">
+              <option value="bem">Bem</option>
+              <option value="servico">Serviço</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="bcVProd">Valor do produto (vProd)</label><input type="text" id="bcVProd" class="code-input" placeholder="0,00" /></div>
+          <div class="field"><label for="bcVFrete">Frete (vFrete)</label><input type="text" id="bcVFrete" class="code-input" placeholder="0,00" /></div>
+          <div class="field"><label for="bcVSeg">Seguro (vSeg)</label><input type="text" id="bcVSeg" class="code-input" placeholder="0,00" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="bcVOutro">Outras despesas (vOutro)</label><input type="text" id="bcVOutro" class="code-input" placeholder="0,00" /></div>
+          <div class="field"><label for="bcVDesc">Desconto (vDesc)</label><input type="text" id="bcVDesc" class="code-input" placeholder="0,00" /></div>
+          <div class="field"><label for="bcVIS">Imposto Seletivo (vIS)</label><input type="text" id="bcVIS" class="code-input" placeholder="0,00" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="bcVPIS">PIS (vPIS)</label><input type="text" id="bcVPIS" class="code-input" placeholder="0,00" /></div>
+          <div class="field"><label for="bcVCOFINS">COFINS (vCOFINS)</label><input type="text" id="bcVCOFINS" class="code-input" placeholder="0,00" /></div>
+          <div class="field"><label for="bcVICMS">ICMS (vICMS)</label><input type="text" id="bcVICMS" class="code-input" placeholder="0,00" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="bcVFCP">FCP (vFCP)</label><input type="text" id="bcVFCP" class="code-input" placeholder="0,00" /></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular base</button>
+          <span class="form-status" id="basecalculoStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="result" id="basecalculoResult" hidden>
+        <div class="result-head"><span>Resposta</span><button type="button" class="btn-print" data-print-target="basecalculoResult">Imprimir / salvar PDF</button></div>
+        <pre class="result-body" id="basecalculoBody"></pre>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-catalogo" aria-labelledby="h-catalogo" hidden>
+      <div class="pane-head">
+        <h1 id="h-catalogo">Catálogo de NCM e NBS</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Lista completa e oficial de códigos NCM (produtos) e NBS (serviços) vigentes, direto da Receita Federal.</p>
+            <p>Busque por parte do código ou por uma palavra da descrição, ou filtre por grupo (os 96 capítulos oficiais do NCM — vestuário, calçados, carnes etc.). Grupo é só para NCM: NBS não é organizado por esses capítulos.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">10,5 mil códigos de produtos (NCM) e a lista de serviços (NBS), sempre em dia com a tabela oficial.</p>
+
+      <div class="catalog-controls">
+        <div class="mode-toggle" role="tablist" aria-label="Catálogo">
+          <button type="button" class="mode-btn is-active" data-catalogo="ncm">NCM (produtos)</button>
+          <button type="button" class="mode-btn" data-catalogo="nbs">NBS (serviços)</button>
+        </div>
+        <div class="combo" id="catalogoGrupoCombo">
+          <input type="text" id="catalogoGrupoBusca" class="code-input catalog-search" placeholder="filtrar por grupo, ex: vestuário, calçados, carnes" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="catalogoGrupoLista" />
+          <ul class="combo-list" id="catalogoGrupoLista" role="listbox" hidden></ul>
+        </div>
+        <input type="text" id="catalogoBusca" class="code-input catalog-search" placeholder="buscar por código ou palavra, ex: arroz, 1006, leite" />
+      </div>
+      <div class="catalog-meta">
+        <p class="form-status" id="catalogoStatus"></p>
+        <p class="form-status" id="catalogoGrupoAtivo"></p>
+        <div class="catalog-export">
+          <button type="button" class="btn-ghost" id="btnExportarCatalogoCsv">Exportar Excel (CSV)</button>
+          <button type="button" class="btn-ghost" id="btnExportarCatalogoPdf">Exportar PDF</button>
+        </div>
+      </div>
+      <div class="catalog-results" id="catalogoResultados"></div>
+    </section>
+
+    <section class="pane" id="pane-seletivo" aria-labelledby="h-seletivo" hidden>
+      <div class="pane-head">
+        <h1 id="h-seletivo">Imposto Seletivo</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Lista oficial das situações tributárias (CST) e classificações (cClassTrib) usadas quando uma operação tem Imposto Seletivo — o "imposto do pecado" da reforma (cigarros, bebidas, veículos, etc.).</p>
+            <p>Vale a partir de 01/01/2027, que é quando o Imposto Seletivo passa a valer.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Situações e classificações tributárias oficiais do Imposto Seletivo.</p>
+      <p class="form-status" id="seletivoStatus"></p>
+      <div class="catalog-results" id="seletivoResultados"></div>
+    </section>
+
+    <section class="pane" id="pane-versao" aria-labelledby="h-versao" hidden>
+      <div class="pane-head">
+        <h1 id="h-versao">Versão</h1>
+        <details class="help">
+          <summary aria-label="O que esta tela faz">?</summary>
+          <div class="help-panel">
+            <p>Duas perguntas diferentes: (1) a Receita já tem uma versão mais nova rodando, que ainda nem publicou como código aberto? e (2) o nosso sistema já está em dia com o que a Receita publicou no GitHub?</p>
+            <p>Use para saber se precisamos atualizar manualmente ou esperar o código aberto ser atualizado.</p>
+          </div>
+        </details>
+      </div>
+      <p class="pane-desc">Compara nossa base local com a referência oficial da Receita e com o GitHub.</p>
+
+      <div class="form-actions" style="margin-top: 0;">
+        <button type="button" class="btn-ghost" id="btnAtualizarVersao">Consultar agora</button>
+        <span class="form-status" id="versaoStatus" role="status"></span>
+      </div>
+
+      <h2 class="catalog-subtitle">A Receita já tem versão mais nova que a publicada no GitHub?</h2>
+      <div id="versaoOficialResultados"></div>
+
+      <h2 class="catalog-subtitle">Nosso código está em dia com o GitHub da Receita?</h2>
+      <div id="versaoGithubResultados"></div>
+    </section>
+
+    <section class="pane" id="pane-documentacao" aria-labelledby="h-documentacao" hidden>
+      <div class="pane-head">
+        <h1 id="h-documentacao">Documentação</h1>
+      </div>
+      <p class="pane-desc">O que é este sistema, de onde vem cada parte e como tudo funciona por dentro.</p>
+
+      <div class="doc">
+        <h2>O que é isto</h2>
+        <p>Em novembro de 2026 a Receita Federal publicou no GitHub, pela primeira vez, o código-fonte da calculadora oficial dos novos tributos da Reforma Tributária: CBS, IBS e Imposto Seletivo (Lei Complementar 214/2025). É o mesmo motor de cálculo que a própria Receita usa — aberto para qualquer empresa rodar por conta própria, de graça.</p>
+        <p>Esta tela e a API por trás dela são uma camada em cima desse código oficial: rodamos os três programas da Receita no mesmo servidor e oferecemos um jeito simples (com senha) de consultar, calcular e conferir notas. Praticamente tudo que os três repositórios oferecem já está disponível aqui.</p>
+
+        <h2>De onde vem o código</h2>
+        <p>Tudo vem direto do perfil oficial da Receita Federal no GitHub (<a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener">github.com/ReceitaFederal</a>), licença MIT. Três repositórios, todos em uso:</p>
+        <table class="doc-table">
+          <thead><tr><th>Repositório</th><th>O que faz</th><th>Status aqui</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">calculadora-rtc-regime-regular</a></td>
+              <td>Calcula CBS, IBS e Imposto Seletivo do regime geral. Também calcula pedágio, gera XML do grupo de tributação, calcula base de cálculo unificada, e consulta todas as tabelas oficiais (NCM, NBS, CST, cClassTrib, alíquotas).</td>
+              <td>Em uso — abas "Cálculo de tributos", "Classificação fiscal", "Validar XML", "Pedágio", "Gerar XML", "Base de Cálculo", "Catálogo NCM/NBS" e "Imposto Seletivo"</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse" target="_blank" rel="noopener">calculadora-rtc-gerador-danfse</a></td>
+              <td>Gera o PDF do comprovante (DANFSe) a partir do XML de uma nota de serviço (NFS-e).</td>
+              <td>Em uso — aba "DANFSe"</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" target="_blank" rel="noopener">calculadora-rtc-simples-nacional</a></td>
+              <td>Calcula CBS e IBS para empresas do Simples Nacional.</td>
+              <td>Em uso — aba "Simples Nacional" (veja abaixo como destravamos)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Como destravamos o Simples Nacional</h2>
+        <p>O repositório do Simples Nacional, do jeito que a Receita publicou, não vinha com os dados que precisa para funcionar (um banco de dados que deveria ser baixado de um endereço nunca divulgado publicamente). Isso era uma falha de quem publicou o repositório.</p>
+        <p>Só que os próprios documentos técnicos desse repositório (ADRs) revelam que ele usa o mesmo banco de dados "centralizado" do regime geral. Testamos essa pista na prática: o banco que já geramos para o regime geral realmente contém as tabelas e os dados que o Simples Nacional precisa. Por isso, hoje, o container do Simples Nacional é construído reaproveitando esse mesmo banco — sem depender de nenhum endereço que a Receita nunca publicou.</p>
+
+        <h2>Como funciona por dentro</h2>
+        <ul class="doc-list">
+          <li>Os programas da Receita rodam isolados em "containers" (Docker) dentro do nosso próprio servidor, sem ficar acessíveis de fora.</li>
+          <li>Nossa API conversa com esses programas e exige uma senha (a "chave de acesso") para qualquer consulta.</li>
+          <li>Toda consulta feita aqui — cálculo, validação de XML, geração de DANFSe — é real: vai direto no programa oficial da Receita, não é uma simulação nossa.</li>
+        </ul>
+
+        <h2>Atualização automática</h2>
+        <p>A cada 6 horas, o sistema verifica sozinho se a Receita Federal publicou alguma mudança no código-fonte no GitHub. Se publicou, ele baixa a versão nova e reinicia os serviços automaticamente — ninguém precisa mexer manualmente para manter isso em dia. Como o Simples Nacional depende do banco gerado pelo regime geral, toda vez que o regime geral é atualizado o Simples Nacional é reconstruído junto.</p>
+
+        <h2>O que cada aba desta tela faz</h2>
+        <table class="doc-table">
+          <thead><tr><th>Aba</th><th>Para que serve</th></tr></thead>
+          <tbody>
+            <tr><td>Cálculo de tributos</td><td>Calcula quanto de CBS, IBS e Imposto Seletivo incide numa venda ou serviço do regime geral. Tem um modo simples (campos normais) e um modo avançado (para quem já conhece o formato técnico).</td></tr>
+            <tr><td>Classificação fiscal</td><td>Consulta as tabelas oficiais: o que significa um código NCM ou NBS, situações tributárias (CST) e alíquotas de referência.</td></tr>
+            <tr><td>Validar XML</td><td>Confere se o XML de uma nota já emitida segue exatamente o formato que a Receita exige.</td></tr>
+            <tr><td>DANFSe</td><td>Gera o PDF do comprovante de uma nota de serviço (NFS-e) a partir do XML dela.</td></tr>
+            <tr><td>Simples Nacional</td><td>Calcula CBS e IBS para empresas do Simples Nacional, com a lista oficial de atividades por data.</td></tr>
+            <tr><td>Pedágio</td><td>Calcula CBS/IBS de uma operação de pedágio rodoviário por trechos.</td></tr>
+            <tr><td>Gerar XML</td><td>Transforma o resultado de um cálculo no XML do grupo de tributação, pronto para colar na nota.</td></tr>
+            <tr><td>Base de Cálculo</td><td>Calcula a base de cálculo (regime geral, Imposto Seletivo e Simples) a partir dos totais de uma nota já emitida.</td></tr>
+            <tr><td>Catálogo NCM/NBS</td><td>Lista completa e pesquisável dos 10,5 mil códigos de produtos e serviços.</td></tr>
+            <tr><td>Imposto Seletivo</td><td>Tabela oficial de situações e classificações tributárias do Imposto Seletivo.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Segurança</h2>
+        <ul class="doc-list">
+          <li>Toda consulta exige a chave de acesso (senha) — sem ela, a API recusa a chamada.</li>
+          <li>Os programas da Receita não ficam acessíveis de fora do servidor; só a nossa própria API consegue falar com eles.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
+<script src="beneficios-fiscais.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

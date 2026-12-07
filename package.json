@@ -1,0 +1,30 @@
+{
+  "name": "calculadora-reforma-tributaria",
+  "version": "0.1.0",
+  "description": "Servidor e tela de consulta sobre os serviços open-source da Receita Federal (Calculadora da Reforma Tributária - CBS/IBS/IS).",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "check-updates": "node update-checker/checkUpdates.js"
+  },
+  "keywords": [
+    "receita-federal",
+    "reforma-tributaria",
+    "cbs",
+    "ibs",
+    "danfse"
+  ],
+  "author": "William Martins (UiWill)",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "http-proxy-middleware": "^2.0.6",
+    "node-cron": "^4.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

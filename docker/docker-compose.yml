@@ -1,0 +1,48 @@
+services:
+  receita-regime-regular:
+    build:
+      context: ../upstream-regime-regular
+      dockerfile: ../docker/Dockerfile.regime-regular
+    container_name: receita-regime-regular
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8180:8080"
+    networks:
+      - receita-net
+
+  receita-danfse:
+    build:
+      context: ../upstream-gerador-danfse
+      dockerfile: Dockerfile
+    container_name: receita-danfse
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8181:8080"
+    networks:
+      - receita-net
+
+  # O repositório do Simples Nacional, como a Receita publicou, não vem com os scripts
+  # pra gerar seu próprio banco. Os ADRs do próprio repo confirmam (e testamos na prática)
+  # que ele usa o mesmo banco "centralizado" do regime-regular - por isso este Dockerfile
+  # parte da imagem já buildada de receita-regime-regular (ver Dockerfile.simples-nacional).
+  receita-simples-nacional:
+    build:
+      context: ../upstream-simples-nacional
+      dockerfile: ../docker/Dockerfile.simples-nacional
+    container_name: receita-simples-nacional
+    restart: unless-stopped
+    depends_on:
+      - receita-regime-regular
+    ports:
+      - "127.0.0.1:8182:8082"
+    networks:
+      - receita-net
+    environment:
+      # Por padrão esse serviço só aceita CORS de http://localhost:4200 (dev da própria
+      # Receita). Como as chamadas passam pelo nosso proxy (mesma origem do navegador do
+      # usuário), liberamos aqui os hosts reais em que a tela roda (ajuste para o seu domínio).
+      - APP_CORS_ALLOWED_ORIGINS=http://localhost:5003,https://seu-dominio.com.br
+
+networks:
+  receita-net:
+    driver: bridge
